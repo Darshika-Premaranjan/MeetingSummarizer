@@ -1,0 +1,97 @@
+// Prisma schema for AI Meeting Summarizer
+// Run `npm run prisma:migrate` after editing this file.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String    @id @default(uuid())
+  email        String    @unique
+  name         String?
+  createdAt    DateTime  @default(now())
+  meetings     Meeting[]
+  actionItems  ActionItem[] @relation("AssignedTo")
+}
+
+model Meeting {
+  id            String        @id @default(uuid())
+  title         String
+  platform      String        // "google-meet" | "teams" | "other"
+  meetingUrl    String?
+  startedAt     DateTime      @default(now())
+  endedAt       DateTime?
+  status        String        @default("in_progress") // in_progress | processing | completed | failed
+  ownerId       String?
+  owner         User?         @relation(fields: [ownerId], references: [id])
+
+  transcript    Transcript?
+  summary       Summary?
+  actionItems   ActionItem[]
+
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+}
+
+model Transcript {
+  id          String   @id @default(uuid())
+  meetingId   String   @unique
+  meeting     Meeting  @relation(fields: [meetingId], references: [id], onDelete: Cascade)
+  fullText    String   @default("")
+  segments    TranscriptSegment[]
+  language    String?  @default("en")
+  sttProvider String   @default("web-speech") // web-speech | whisper
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model TranscriptSegment {
+  id            String      @id @default(uuid())
+  transcriptId  String
+  transcript    Transcript  @relation(fields: [transcriptId], references: [id], onDelete: Cascade)
+  speaker       String?     // best-effort speaker label, may be null
+  text          String
+  startMs       Int?
+  endMs         Int?
+  isFinal       Boolean     @default(true)
+  createdAt     DateTime    @default(now())
+
+  @@index([transcriptId])
+}
+
+model Summary {
+  id           String   @id @default(uuid())
+  meetingId    String   @unique
+  meeting      Meeting  @relation(fields: [meetingId], references: [id], onDelete: Cascade)
+  overview     String   // short paragraph
+  keyPoints    String   // JSON-encoded string[]
+  decisions    String   // JSON-encoded string[]
+  aiProvider   String   // openai | anthropic
+  model        String
+  createdAt    DateTime @default(now())
+}
+
+model ActionItem {
+  id            String    @id @default(uuid())
+  meetingId     String
+  meeting       Meeting   @relation(fields: [meetingId], references: [id], onDelete: Cascade)
+  description   String
+  assigneeName  String?   // free-text name extracted from transcript
+  assigneeId    String?   // linked User, if matched/assigned
+  assignee      User?     @relation("AssignedTo", fields: [assigneeId], references: [id])
+  dueDate       DateTime?
+  priority      String    @default("medium") // low | medium | high
+  status        String    @default("open")   // open | done | snoozed
+  remindersSent Int       @default(0)
+  lastReminderAt DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  @@index([meetingId])
+  @@index([status])
+}

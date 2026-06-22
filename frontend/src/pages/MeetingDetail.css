@@ -1,0 +1,236 @@
+.back-link {
+  display: inline-block;
+  font-size: 13px;
+  color: var(--ink-soft);
+  text-decoration: none;
+  margin-bottom: 18px;
+}
+
+.back-link:hover {
+  color: var(--accent);
+}
+
+.meeting-header {
+  margin-bottom: 28px;
+}
+
+.meeting-header__title {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 600;
+  margin: 0 0 6px;
+  letter-spacing: -0.01em;
+}
+
+.meeting-header__meta {
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+/* --- The distillation grid: this is the signature element. The transcript
+   pane uses a dashed right border (rough/spoken texture) while the summary
+   pane begins with a solid offset edge (organized/written), so the seam
+   itself visually narrates "raw becomes refined" without any caption. --- */
+.distill-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--paper-raised);
+  min-height: 420px;
+}
+
+.pane {
+  padding: 24px 26px;
+  overflow-y: auto;
+  max-height: 70vh;
+}
+
+.pane--raw {
+  background: #f1efe9;
+  border-right: 2px dashed var(--rule);
+}
+
+.pane--distilled {
+  background: var(--paper-raised);
+  border-left: 3px solid var(--accent);
+  margin-left: -3px;
+}
+
+.pane__heading {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-faint);
+  margin: 0 0 16px;
+}
+
+.pane__heading--serif {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+
+.pane__subheading {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-soft);
+  margin: 22px 0 10px;
+}
+
+.pane__empty {
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+
+.pane__empty--tight {
+  margin-top: 6px;
+}
+
+.pane__empty--error {
+  color: var(--danger);
+}
+
+/* Transcript stream: monospace, loose line-height, quiet timestamps -
+   meant to feel like raw spoken material, not a polished document. */
+.transcript-stream {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.transcript-line {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: #3a3d44;
+  margin: 0;
+}
+
+.transcript-line__time {
+  color: var(--ink-faint);
+  margin-right: 8px;
+}
+
+.transcript-line__speaker {
+  color: var(--accent);
+  font-weight: 600;
+  margin-right: 6px;
+}
+
+.summary-overview {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--ink);
+  margin: 0;
+}
+
+.summary-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.summary-list li {
+  margin-bottom: 6px;
+}
+
+.action-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.action-list__item {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--paper);
+}
+
+.priority-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-top: 5px;
+  flex-shrink: 0;
+}
+
+.priority-dot--low {
+  background: var(--ink-faint);
+}
+
+.priority-dot--medium {
+  background: #c98a2c;
+}
+
+.priority-dot--high {
+  background: var(--danger);
+}
+
+.action-list__desc {
+  font-size: 13.5px;
+  margin: 0 0 2px;
+  color: var(--ink);
+}
+
+.action-list__meta {
+  font-size: 11.5px;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+.btn-secondary {
+  margin-top: 24px;
+  padding: 8px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--rule);
+  background: var(--paper-raised);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.btn-secondary:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.btn-secondary:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+@media (max-width: 860px) {
+  .distill-grid {
+    grid-template-columns: 1fr;
+  }
+  .pane--raw {
+    border-right: none;
+    border-bottom: 2px dashed var(--rule);
+  }
+  .pane--distilled {
+    border-left: none;
+    border-top: 3px solid var(--accent);
+    margin-left: 0;
+  }
+}

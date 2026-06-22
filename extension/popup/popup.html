@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AI Meeting Summarizer</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="popup">
+    <header class="popup__header">
+      <div class="popup__brand">
+        <span class="popup__dot" id="status-dot"></span>
+        <h1>Meeting Summarizer</h1>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="enable-toggle" />
+        <span class="switch__track"></span>
+      </label>
+    </header>
+
+    <p class="popup__status" id="status-text">Checking status…</p>
+
+    <section class="popup__section" id="active-meeting-section" hidden>
+      <div class="card card--active">
+        <p class="card__label">Currently recording</p>
+        <p class="card__title" id="active-meeting-title">—</p>
+      </div>
+    </section>
+
+    <section class="popup__section">
+      <label class="field-label" for="stt-mode">Speech-to-text engine</label>
+      <select id="stt-mode" class="select">
+        <option value="web-speech">Web Speech API (free, in-browser)</option>
+        <option value="whisper">Whisper (paid, more accurate)</option>
+      </select>
+      <p class="hint" id="stt-hint"></p>
+    </section>
+
+    <section class="popup__section">
+      <button class="btn btn--primary" id="open-dashboard">Open dashboard</button>
+    </section>
+
+    <footer class="popup__footer">
+      <a href="#" id="open-settings">Backend settings</a>
+    </footer>
+  </div>
+
+  <script src="../lib/api.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

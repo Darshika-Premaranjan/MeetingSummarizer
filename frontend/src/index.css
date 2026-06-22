@@ -1,0 +1,94 @@
+/* index.css
+   ---------------------------------------------------------------
+   Design plan (per frontend-design skill):
+
+   Subject: spoken meeting chatter being distilled into structured,
+   actionable notes. The page's job: let someone scan what happened in
+   a meeting they missed, in under a minute.
+
+   Palette:
+     --paper:     #F7F5F0  (warm off-white, like a notebook page)
+     --ink:       #20232B  (near-black, not pure black)
+     --ink-soft:  #6B7080  (secondary text)
+     --rule:      #DEDAD0  (hairline dividers, paper-fiber color)
+     --accent:    #B5562C  (burnt sienna - a pen/highlighter color, warm not corporate)
+     --accent-soft:#F1E2D8  (tint of accent for badges/highlights)
+     --live:      #2F6B4F  (muted green for "done"/active states)
+
+   Type:
+     Display: "Fraunces" (a serif with real personality, like a notebook
+     masthead) used sparingly for meeting titles / page headers.
+     Body/UI: "Inter" for everything functional - dense, legible at small size.
+     Mono accent: ui-monospace for transcript text and timestamps, to make
+     the *raw transcript* visually distinct from the *distilled summary* -
+     this is the throughline of the whole design: rough/spoken (mono, loose)
+     becomes organized/written (serif+sans, structured).
+
+   Layout: a two-pane meeting view - transcript stream on one side (mono,
+   timestamped, quiet) and the AI-distilled summary + action items on the
+   other (serif headers, structured cards). The contrast between the two
+   panes *is* the product's value proposition made visible.
+
+   Signature element: the "distillation divider" - a vertical seam between
+   transcript and summary panes that visually changes texture (dashed/rough
+   on the transcript side, solid on the summary side), reinforcing the
+   raw-to-refined idea without needing any extra copy to explain it.
+   --------------------------------------------------------------- */
+
+:root {
+  --paper: #f7f5f0;
+  --paper-raised: #ffffff;
+  --ink: #20232b;
+  --ink-soft: #6b7080;
+  --ink-faint: #9a9ea8;
+  --rule: #dedad0;
+  --accent: #b5562c;
+  --accent-soft: #f1e2d8;
+  --live: #2f6b4f;
+  --live-soft: #e3eee7;
+  --danger: #a3372f;
+
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Inter", -apple-system, system-ui, sans-serif;
+  --font-mono: "SF Mono", ui-monospace, "Cascadia Mono", Menlo, monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--accent);
+}
+
+button {
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}

@@ -1,0 +1,219 @@
+/* popup.css
+   Design intent: this is a utility surface someone glances at for two
+   seconds before or during a meeting, not a destination. Calm, low-contrast,
+   legible at small size. Signature touch: the status dot pulses gently while
+   recording, the one piece of motion that earns its keep here. */
+
+:root {
+  --ink: #1c2128;
+  --ink-soft: #5b6472;
+  --paper: #fbfbfa;
+  --line: #e4e4e1;
+  --accent: #3a5a78; /* muted slate-blue, not the default purple/indigo */
+  --accent-soft: #e8eef3;
+  --live: #d6492f; /* warm rust for "recording", calmer than pure red */
+  --radius: 10px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, "Segoe UI", system-ui, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.popup {
+  width: 320px;
+  padding: 16px;
+}
+
+.popup__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.popup__brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.popup__brand h1 {
+  font-size: 14.5px;
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.popup__dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--line);
+  flex-shrink: 0;
+  transition: background 0.2s ease;
+}
+
+.popup__dot.is-live {
+  background: var(--live);
+  animation: pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(214, 73, 47, 0.35); }
+  50% { box-shadow: 0 0 0 5px rgba(214, 73, 47, 0); }
+}
+
+.popup__status {
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  margin: 0 0 14px;
+}
+
+.popup__section {
+  margin-bottom: 14px;
+}
+
+.card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  background: #fff;
+}
+
+.card--active {
+  border-color: var(--live);
+  background: #fdf3f1;
+}
+
+.card__label {
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--live);
+  margin: 0 0 2px;
+  font-weight: 600;
+}
+
+.card__title {
+  font-size: 13px;
+  margin: 0;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.field-label {
+  display: block;
+  font-size: 11.5px;
+  color: var(--ink-soft);
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+.select {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  font-size: 13px;
+  background: #fff;
+  color: var(--ink);
+}
+
+.hint {
+  font-size: 11px;
+  color: var(--ink-soft);
+  margin: 6px 2px 0;
+  line-height: 1.4;
+}
+
+.btn {
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: var(--radius);
+  border: none;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn--primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+.btn--primary:hover {
+  background: #2f4a63;
+}
+
+.popup__footer {
+  text-align: center;
+  padding-top: 4px;
+  border-top: 1px solid var(--line);
+}
+
+.popup__footer a {
+  font-size: 11.5px;
+  color: var(--ink-soft);
+  text-decoration: none;
+}
+
+.popup__footer a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+/* Toggle switch */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 36px;
+  height: 20px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.switch__track {
+  position: absolute;
+  cursor: pointer;
+  inset: 0;
+  background: var(--line);
+  border-radius: 999px;
+  transition: background 0.2s ease;
+}
+
+.switch__track::before {
+  content: "";
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  left: 2px;
+  top: 2px;
+  background: #fff;
+  border-radius: 50%;
+  transition: transform 0.2s ease;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.switch input:checked + .switch__track {
+  background: var(--accent);
+}
+
+.switch input:checked + .switch__track::before {
+  transform: translateX(16px);
+}
+
+.switch input:focus-visible + .switch__track {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
